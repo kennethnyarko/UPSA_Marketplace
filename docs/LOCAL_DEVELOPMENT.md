@@ -22,6 +22,8 @@ npm ci
 
 This installs the locked local Firebase CLI dependency. No `firebase login`, Firebase project, `.firebaserc`, or production credentials are needed for emulator-only work.
 
+The repository includes `.nvmrc` with the project Node.js major version. If using nvm, run `nvm use` from the repository root before installing dependencies or running project commands.
+
 ## Build and view the static scaffold
 
 ```sh
@@ -53,4 +55,4 @@ No automated tests exist yet. After tests have been added, run them against the 
 
 ## Manual setup still required
 
-Install Node.js 22 and JDK 11+ if they are not already available. This machine currently has Node.js 24.21.0/npm 11.19.0 but no Java runtime, so full emulator startup is blocked until Java is installed. Use the official [Node.js downloads](https://nodejs.org/en/download) and a JDK distribution approved by the team; then verify `node --version`, `npm --version`, and `java -version` in Terminal. Do not install system software by copying credentials or project IDs into the repository.
+Install Node.js 22 and JDK 11+ if they are not already available. In the 2026-12-22 check, Node.js 22.23.3/npm 10.9.9 were available through nvm and Java 25 was installed. The local Firebase CLI reported version 15.30.2 with its update notifier disabled. Full Emulator Suite startup was not checked, so confirm it locally before relying on emulator behavior. Verify `node --version`, `npm --version`, and `java -version` in Terminal. Do not install system software by copying credentials or project IDs into the repository.

@@ -1,1 +1,40 @@
-/* Champagne & Wine design tokens will be defined here. */
+:root {
+  color-scheme: light;
+
+  /* Champagne & Wine palette, drawn from the supplied visual reference. */
+  --color-wine-950: #320b17;
+  --color-wine-900: #4b1022;
+  --color-wine-800: #641d32;
+  --color-wine-700: #7c3448;
+
+  --color-rose-500: #b56e79;
+  --color-rose-300: #d8aeb0;
+  --color-rose-100: #f0e1df;
+
+  --color-champagne-700: #76582f;
+  --color-champagne-500: #b18e59;
+  --color-champagne-300: #d8c29b;
+
+  --color-ivory-0: #fffdfa;
+  --color-ivory-50: #fcf8f4;
+  --color-ivory-100: #f6eee8;
+  --color-ivory-200: #ede1d8;
+
+  --color-ink: #302529;
+  --color-muted: #695e60;
+  --color-white: #ffffff;
+
+  /* Semantic colors keep components tied to the system palette. */
+  --color-page: var(--color-ivory-50);
+  --color-surface: var(--color-ivory-0);
+  --color-surface-muted: var(--color-ivory-100);
+  --color-border: var(--color-ivory-200);
+  --color-text: var(--color-ink);
+  --color-text-muted: var(--color-muted);
+  --color-primary: var(--color-wine-900);
+  --color-primary-hover: var(--color-wine-800);
+  --color-primary-contrast: var(--color-white);
+  --color-accent: var(--color-champagne-500);
+  --color-accent-text: var(--color-champagne-700);
+  --color-highlight: var(--color-rose-100);
+}

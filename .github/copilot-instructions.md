@@ -1,0 +1,1 @@
+Before coding, follow the repository `AGENTS.md` and read `docs/DESIGN_REFERENCE.md` plus the relevant UPSA requirements. Keep UPSA product requirements authoritative, use JERTS CART only as broad marketplace design inspiration, use the supplied Champagne & Wine palette tokens, and work only on the page or feature requested.

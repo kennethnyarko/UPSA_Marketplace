@@ -9,7 +9,7 @@ UPSA Marketplace is a planned verified student marketplace. This repository now 
 3. Run `npm run serve` for the local static preview at `http://127.0.0.1:5005/`, or `npm run emulators` to start Hosting plus Auth, Firestore, Storage, and Functions emulators.
 4. Stop emulators with Ctrl+C. Restart to clear in-memory synthetic data.
 
-Local scripts use only the emulator-only ID `demo-upsa-marketplace`. This is not a Firebase project. There is no production alias, credential, or deploy script in the local workflow. The current machine lacks Java, so the full emulator suite cannot start until a JDK is installed. The Hosting-only preview does not require Firebase production credentials.
+Local scripts use only the emulator-only ID `demo-upsa-marketplace`. This is not a Firebase project. There is no production alias, credential, or deploy script in the local workflow. At the last environment check on 2026-12-22, Node.js 22, npm, Java, the local Firebase CLI, and Functions dependencies were available. Full Emulator Suite startup has not been rechecked in this environment. The Hosting-only preview does not require Firebase production credentials.
 
 ## Where to learn the project
 
