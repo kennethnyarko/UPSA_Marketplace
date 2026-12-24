@@ -1,1 +1,1 @@
-// Trusted Functions entry point placeholder. No functions are implemented.
+exports.ensureStudentProfile = require("./auth/student-profile").ensureStudentProfile;
