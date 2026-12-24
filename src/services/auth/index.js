@@ -149,3 +149,15 @@ export async function confirmStudentPasswordReset({ environment, code, newPasswo
     return { ok: false, code: "reset-failed" };
   }
 }
+
+// UI guidance only. Recheck after sign-in, verification and sign-out.
+// Email verification cannot establish student-ID approval or authorize a write.
+export async function getMarketplaceAccess({ environment } = {}) {
+  const status = await refreshStudentEmailStatus({ environment });
+  if (status.ok) {
+    return { state: status.emailVerified ? "read-only-eligible" : "email-unverified" };
+  }
+  if (status.code === "sign-in-required") return { state: "signed-out" };
+  if (status.code === "invalid-email") return { state: "ineligible-email" };
+  return { state: "unavailable" };
+}

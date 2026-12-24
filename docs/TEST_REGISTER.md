@@ -1,5 +1,11 @@
 # Test register
 
+## Marketplace email eligibility — AUTH-06
+
+2026-12-23, Node 22.23.3. Ran `npm run build` then `node --test tests/unit/*.test.mjs tests/integration/*.test.mjs`. **PASS** — 46 tests including nested cases, 0 failed or skipped.
+
+`tests/integration/marketplace-access.test.mjs` exercised signed-out, unverified, verified and logged-out states with synthetic accounts on the local Auth emulator. Only a verified UPSA address produced read-only eligibility. A verified external address, caller-supplied approval flags and missing environment settings could not produce eligibility. These checks cover browser service output only. Firestore, Storage and trusted Functions must enforce access independently.
+
 ## Local password reset — AUTH-05
 
 2026-12-23, Node 22.23.3. Ran `npm run build` and `node --test tests/unit/student-email.test.mjs tests/integration/firebase-environment.test.mjs tests/integration/student-registration.test.mjs tests/integration/student-session.test.mjs tests/integration/student-verification.test.mjs tests/integration/student-password-reset.test.mjs`. **PASS** — 42 tests including nested cases, 0 failures or skips.
