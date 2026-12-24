@@ -38,3 +38,33 @@ export async function registerStudent({ environment, email, password } = {}) {
     return { ok: false, code: "registration-failed" };
   }
 }
+
+// Signing in establishes identity only. Never use this result as ID approval.
+export async function loginStudent({ environment, email, password } = {}) {
+  const address = normalizeStudentEmail(email);
+  if (!address) return { ok: false, code: "invalid-email" };
+  if (typeof password !== "string" || !password.trim()) {
+    return { ok: false, code: "invalid-password" };
+  }
+
+  try {
+    const { auth } = await getFirebaseClients(environment);
+    const { signInWithEmailAndPassword } = await import("../../vendor/firebase-auth.js");
+    const { user } = await signInWithEmailAndPassword(auth, address, password);
+    return { ok: true, emailVerified: user.emailVerified };
+  } catch {
+    // Keep unknown accounts and incorrect passwords indistinguishable to the UI.
+    return { ok: false, code: "login-failed" };
+  }
+}
+
+export async function logoutStudent({ environment } = {}) {
+  try {
+    const { auth } = await getFirebaseClients(environment);
+    const { signOut } = await import("../../vendor/firebase-auth.js");
+    await signOut(auth);
+    return { ok: true };
+  } catch {
+    return { ok: false, code: "logout-failed" };
+  }
+}

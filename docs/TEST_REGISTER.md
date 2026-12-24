@@ -1,5 +1,11 @@
 # Test register
 
+## Local login and logout — AUTH-03
+
+2026-12-23, Node 22.23.3. Ran `npm run build` then `node --test tests/unit/student-email.test.mjs tests/integration/firebase-environment.test.mjs tests/integration/student-registration.test.mjs tests/integration/student-session.test.mjs`. **PASS** — 37 tests including nested cases, 0 failed or skipped.
+
+Against the local demo Auth emulator on 127.0.0.1:9099, a temporary synthetic account signed out twice, signed in with its original UID and unverified status, and signed out again. Wrong credentials and an unknown account both returned the same error and left the signed-out session empty. Invalid input and unsupported origins were rejected. Cleanup deleted the synthetic accounts. This tests built services in Node with a simulated origin, without a browser page or marketplace authorization checks.
+
 ## Local registration — AUTH-02
 
 2026-12-23, Node 22.23.3. Ran `npm run build` then `node --test tests/integration/student-registration.test.mjs tests/integration/firebase-environment.test.mjs tests/unit/student-email.test.mjs`. **PASS** — 3 registration tests, 3 configuration tests and 25 email tests. No failures or skips.
