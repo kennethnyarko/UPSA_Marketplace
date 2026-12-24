@@ -24,6 +24,12 @@ On 2026-12-23 (Chicago time), ran `node --test tests/security/firestore-baseline
 
 The emulator denied direct reads, creates, updates and deletes at `users/{uid}` for a signed-out visitor, a simulated signed-in owner and another signed-in user. Each case used a unique synthetic path. Only setup and cleanup bypassed Rules. These expectations describe the current deny-all policy. Revisit them when profile permissions change.
 
+## Storage image baseline — ST-01
+
+On 2026-12-23 (Chicago time), ran `node --test tests/security/firestore-baseline.test.mjs tests/security/storage-baseline.test.mjs` against the existing local `demo-upsa-marketplace` emulators (Firestore 8080, Storage 9199). **PASS** — 24 Storage cases and 12 Firestore cases passed, 0 failed, 0 skipped.
+
+For each private verification and listing image path, a visitor, the signed-in owner and a different signed-in user attempted upload, download, overwrite and deletion. All 24 requests returned `storage/unauthorized`. The test used a temporary one-pixel PNG and bypassed Rules only for setup and cleanup. This verifies the deny-all starting policy. Approved access and image validation remain untested.
+
 ## Record future tests
 
 For each future test, record:
