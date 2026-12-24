@@ -1,5 +1,11 @@
 # Test register
 
+## Local password reset — AUTH-05
+
+2026-12-23, Node 22.23.3. Ran `npm run build` and `node --test tests/unit/student-email.test.mjs tests/integration/firebase-environment.test.mjs tests/integration/student-registration.test.mjs tests/integration/student-session.test.mjs tests/integration/student-verification.test.mjs tests/integration/student-password-reset.test.mjs`. **PASS** — 42 tests including nested cases, 0 failures or skips.
+
+Using the local Auth emulator at 127.0.0.1:9099, the built service returned the same response for known and unknown synthetic addresses. Invalid inputs, missing local origin, invalid codes and code reuse were rejected. A successful reset left the client signed out. The old password failed and the new one restored the same UID. Cleanup removed the temporary account. No real email delivery, browser form or expired link was tested.
+
 ## Email verification — AUTH-04
 
 2026-12-23, Node 22.23.3. Ran `npm run build` and `node --test tests/unit/student-email.test.mjs tests/integration/firebase-environment.test.mjs tests/integration/student-registration.test.mjs tests/integration/student-session.test.mjs tests/integration/student-verification.test.mjs`. **PASS** — 39 tests including nested cases, 0 failures or skips.

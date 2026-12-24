@@ -108,3 +108,44 @@ async function checkStudentEmail(environment, sendLink) {
     return { ok: false, code: "verification-failed" };
   }
 }
+
+// Show "If an account exists, check your email." Never promise delivery.
+export async function requestStudentPasswordReset({ environment, email } = {}) {
+  const address = normalizeStudentEmail(email);
+  if (!address) return { ok: false, code: "invalid-email" };
+
+  try {
+    const { auth } = await getFirebaseClients(environment);
+    const { sendPasswordResetEmail } = await import("../../vendor/firebase-auth.js");
+    await sendPasswordResetEmail(auth, address);
+    return { ok: true };
+  } catch (error) {
+    // Older Auth configurations can explicitly report a missing account.
+    if (error.code === "auth/user-not-found") return { ok: true };
+    return { ok: false, code: "reset-request-failed" };
+  }
+}
+
+// For a reset form receiving Firebase's oobCode. Do not log or persist the code.
+export async function confirmStudentPasswordReset({ environment, code, newPassword } = {}) {
+  if (typeof code !== "string" || !code.trim()) return { ok: false, code: "invalid-reset-link" };
+  if (typeof newPassword !== "string" || !newPassword.trim()) {
+    return { ok: false, code: "invalid-password" };
+  }
+
+  try {
+    const { auth } = await getFirebaseClients(environment);
+    const { verifyPasswordResetCode, confirmPasswordReset } =
+      await import("../../vendor/firebase-auth.js");
+    const email = await verifyPasswordResetCode(auth, code);
+    if (!normalizeStudentEmail(email)) return { ok: false, code: "invalid-reset-link" };
+    await confirmPasswordReset(auth, code, newPassword);
+    return { ok: true };
+  } catch (error) {
+    if (error.code === "auth/weak-password") return { ok: false, code: "invalid-password" };
+    if (["auth/invalid-action-code", "auth/expired-action-code", "auth/user-not-found"].includes(error.code)) {
+      return { ok: false, code: "invalid-reset-link" };
+    }
+    return { ok: false, code: "reset-failed" };
+  }
+}
