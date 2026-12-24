@@ -43,15 +43,15 @@ This builds the static output and starts Authentication, Firestore, Storage, Fun
 
 Stop the running process with **Ctrl+C**. Emulator state is in memory: this workflow does not import or export data, so stopping and starting again resets it. Use synthetic identities, ID examples, listings, images, reports, and messages only.
 
-## How future browser code connects locally
+## How browser services connect locally
 
-When a feature uses the Firebase Web SDK, its single client setup belongs under `src/config/`. In local mode, it must connect to the emulator endpoints above, for example with the SDK's `connectAuthEmulator`, `connectFirestoreEmulator`, `connectStorageEmulator`, and `connectFunctionsEmulator` helpers. This connection code is **not implemented yet**. Require explicit local environment selection and fail closed if it is missing; never silently select production.
+Use `await getFirebaseClients("local")` from `src/config/index.js` in browser service modules. The build serves the SDK locally. Missing or unsupported settings stop initialization. See [the client setup](../src/config/README.md) for permitted origins, return values and tests. Pages and marketplace operations still need integration.
 
 The emulator-only project ID is passed on the command line. The repository intentionally has no default production project alias. Do not run `firebase deploy` from local development.
 
 ## Rules and Functions testing
 
-No automated tests exist yet. After tests have been added, run them against the local emulators with the Firebase CLI `emulators:exec` command and synthetic data. Rules tests should use `@firebase/rules-unit-testing` and assert both denied and permitted cases as each feature's Rules are introduced. Function tests should run against the Functions and dependent service emulators. Record actual commands, results, and evidence in `TEST_REGISTER.md`; do not label a test passed before running it.
+Run Firebase Rules tests against the local emulators with the Firebase CLI `emulators:exec` command and synthetic data. Rules tests should use `@firebase/rules-unit-testing` and assert both denied and permitted cases as each feature's Rules are introduced. Function tests should run against the Functions and dependent service emulators. Record actual commands, results, and evidence in `TEST_REGISTER.md`; do not label a test passed before running it.
 
 ## Manual setup still required
 
