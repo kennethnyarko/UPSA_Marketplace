@@ -1,5 +1,11 @@
 # Test register
 
+## Local registration — AUTH-02
+
+2026-12-23, Node 22.23.3. Ran `npm run build` then `node --test tests/integration/student-registration.test.mjs tests/integration/firebase-environment.test.mjs tests/unit/student-email.test.mjs`. **PASS** — 3 registration tests, 3 configuration tests and 25 email tests. No failures or skips.
+
+The built browser service ran in Node with a simulated Hosting origin against the demo Auth emulator on 127.0.0.1:9099. Tested invalid inputs, missing local origin, weak password, normalized signup, server reload, unverified state and duplicate rejection. Cleanup deleted the temporary synthetic account. No page, verification email or protected marketplace access was tested.
+
 ## Student email input — AUTH-01 (D-02, D-03)
 
 2026-12-23, Node 22.23.3. Ran `npm run build` then `node --test tests/unit/student-email.test.mjs tests/integration/firebase-environment.test.mjs`. **PASS** — 25 email cases and 3 environment checks, 0 failures or skips.

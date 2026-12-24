@@ -1,3 +1,5 @@
+import { getFirebaseClients } from "../../config/index.js";
+
 const studentDomain = "upsamail.edu.gh";
 
 // Browser input check only. Firebase's verified email remains authoritative.
@@ -14,4 +16,25 @@ export function normalizeStudentEmail(input) {
   if (local.startsWith(".") || local.endsWith(".") || local.includes("..")) return null;
 
   return local + "@" + studentDomain;
+}
+
+// A successful signup starts an unverified session. It grants no marketplace access.
+export async function registerStudent({ environment, email, password } = {}) {
+  const address = normalizeStudentEmail(email);
+  if (!address) return { ok: false, code: "invalid-email" };
+  if (typeof password !== "string" || !password.trim()) {
+    return { ok: false, code: "invalid-password" };
+  }
+
+  try {
+    const { auth } = await getFirebaseClients(environment);
+    const { createUserWithEmailAndPassword } = await import("../../vendor/firebase-auth.js");
+    const { user } = await createUserWithEmailAndPassword(auth, address, password);
+    return { ok: true, emailVerified: user.emailVerified };
+  } catch (error) {
+    // Do not expose Firebase error details, credentials or account existence.
+    if (error.code === "auth/weak-password") return { ok: false, code: "invalid-password" };
+    if (error.code === "auth/invalid-email") return { ok: false, code: "invalid-email" };
+    return { ok: false, code: "registration-failed" };
+  }
 }
