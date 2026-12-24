@@ -9,8 +9,20 @@ These are limited setup checks, not marketplace feature or security tests.
 | Firebase config and indexes JSON parse | TESTED/PASSED | Parsed `firebase.json` and `firebase/firestore.indexes.json` with Python `json.loads` during foundation setup. This does not validate Rules or emulator behavior. |
 | Static copy build | TESTED/PASSED | `npm run build` completed and wrote ignored `dist/` output. |
 | Hosting Emulator preview | TESTED/PASSED | `npm run serve` started Hosting Emulator using `demo-upsa-marketplace`; HTTP GET `http://127.0.0.1:5005/` returned `200 OK` and the expected placeholder comment. Emulator was stopped with Ctrl+C. This tests only static preview. |
-| Full Auth/Firestore/Storage/Functions emulator suite | BLOCKED | Java runtime is not installed on the inspected Mac. Full emulator startup and Rules compilation/testing were not run. |
+| Local emulator availability | OBSERVED | 2026-12-23 recheck on the development Mac confirmed Java 25 and listeners for Auth, Firestore, Storage, Functions and Hosting. This supersedes the earlier missing-Java blocker. Service availability alone does not verify feature behavior. |
 | Marketplace feature tests | NOT IMPLEMENTED | There are no feature tests because no marketplace functionality exists. |
+
+## Firestore baseline — FS-01
+
+On 2026-12-23, ran `node --test tests/security/firestore-baseline.test.mjs` with Node 22.23.3 against the existing `demo-upsa-marketplace` Firestore emulator at `127.0.0.1:8080`. The first run could not connect inside the sandbox. The local retry passed (1 passed, 0 failed, 0 skipped).
+
+The test created a temporary synthetic profile, confirmed that a signed-out client received a permission denial for a direct document read, and deleted the fixture. Reproducible test and assertion in `tests/security/firestore-baseline.test.mjs`. This result covers only that read.
+
+## Firestore profile baseline — FS-02
+
+On 2026-12-23 (Chicago time), ran `node --test tests/security/firestore-baseline.test.mjs` against the running `demo-upsa-marketplace` Firestore emulator on 127.0.0.1:8080. **PASS** — 12 passed, 0 failed, 0 skipped, including the original FS-01 case.
+
+The emulator denied direct reads, creates, updates and deletes at `users/{uid}` for a signed-out visitor, a simulated signed-in owner and another signed-in user. Each case used a unique synthetic path. Only setup and cleanup bypassed Rules. These expectations describe the current deny-all policy. Revisit them when profile permissions change.
 
 ## Record future tests
 
