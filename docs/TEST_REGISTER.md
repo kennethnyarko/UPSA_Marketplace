@@ -1,5 +1,11 @@
 # Test register
 
+## Email verification — AUTH-04
+
+2026-12-23, Node 22.23.3. Ran `npm run build` and `node --test tests/unit/student-email.test.mjs tests/integration/firebase-environment.test.mjs tests/integration/student-registration.test.mjs tests/integration/student-session.test.mjs tests/integration/student-verification.test.mjs`. **PASS** — 39 tests including nested cases, 0 failures or skips.
+
+The local Auth emulator on 127.0.0.1:9099 generated a verification code for a temporary synthetic account. The test applied the code through the SDK, checked the refreshed email claim, rejected reuse, checked logout and verified a subsequent login. It also checked missing origin, missing session and suppression of requests for an already verified address. Cleanup deleted the account. No real inbox, browser page, student-ID approval or marketplace access was tested.
+
 ## Local login and logout — AUTH-03
 
 2026-12-23, Node 22.23.3. Ran `npm run build` then `node --test tests/unit/student-email.test.mjs tests/integration/firebase-environment.test.mjs tests/integration/student-registration.test.mjs tests/integration/student-session.test.mjs`. **PASS** — 37 tests including nested cases, 0 failed or skipped.

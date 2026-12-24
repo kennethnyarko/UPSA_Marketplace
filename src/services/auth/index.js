@@ -68,3 +68,43 @@ export async function logoutStudent({ environment } = {}) {
     return { ok: false, code: "logout-failed" };
   }
 }
+
+// Call after registration or for a resend. Only Firebase can confirm verification.
+export function requestStudentEmailVerification({ environment } = {}) {
+  return checkStudentEmail(environment, true);
+}
+
+// Call when the student returns from Firebase's verification link.
+export function refreshStudentEmailStatus({ environment } = {}) {
+  return checkStudentEmail(environment, false);
+}
+
+async function checkStudentEmail(environment, sendLink) {
+  const signedOut = { ok: false, code: "sign-in-required" };
+  try {
+    const { auth } = await getFirebaseClients(environment);
+    const user = auth.currentUser;
+    if (!user) return signedOut;
+
+    const { reload, sendEmailVerification, getIdTokenResult } =
+      await import("../../vendor/firebase-auth.js");
+    await reload(user);
+    if (auth.currentUser !== user) return signedOut;
+    if (!normalizeStudentEmail(user.email)) return { ok: false, code: "invalid-email" };
+
+    if (sendLink && !user.emailVerified) {
+      await sendEmailVerification(user);
+      if (auth.currentUser !== user) return signedOut;
+      return { ok: true, emailVerified: false, linkRequested: true };
+    }
+
+    // Refresh stale claims after an external action. Never grant ID approval here.
+    const { claims } = await getIdTokenResult(user, true);
+    if (auth.currentUser !== user) return signedOut;
+    const emailVerified = user.emailVerified && claims.email_verified === true &&
+      claims.email === user.email;
+    return { ok: true, emailVerified, linkRequested: false };
+  } catch {
+    return { ok: false, code: "verification-failed" };
+  }
+}
