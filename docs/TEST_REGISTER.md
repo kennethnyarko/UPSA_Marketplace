@@ -1,5 +1,9 @@
 # Test register
 
+## Local client configuration — ENV-01
+
+2026-12-23 (Chicago time), Node 22.23.3. Ran `npm run build` and `node --test tests/integration/firebase-environment.test.mjs`. **PASS** — 3 passed, 0 failed. Using simulated origins in Node, verified missing/unsupported mode and origin rejection, shared demo app and local Auth, Firestore, Storage and Functions settings. Compared HTTP responses from local Hosting on port 5005 with the built configuration and five SDK files. All six matched. No accounts or records were used. Browser journeys and live service operations remain untested by this check.
+
 ## Foundation checks performed
 
 These are limited setup checks, not marketplace feature or security tests.
