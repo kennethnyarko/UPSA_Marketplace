@@ -1,5 +1,11 @@
 # Test register
 
+## Student email input — AUTH-01 (D-02, D-03)
+
+2026-12-23, Node 22.23.3. Ran `npm run build` then `node --test tests/unit/student-email.test.mjs tests/integration/firebase-environment.test.mjs`. **PASS** — 25 email cases and 3 environment checks, 0 failures or skips.
+
+The browser service `normalizeStudentEmail(input)` accepts ordinary ASCII email syntax, trims outer whitespace, preserves the local part and normalizes the exact UPSA domain to lowercase. Invalid input returns `null`. Tests used synthetic strings, including lookalike domains. This check grants no access. Account creation, email ownership and trusted authorization are separate.
+
 ## Local client configuration — ENV-01
 
 2026-12-23 (Chicago time), Node 22.23.3. Ran `npm run build` and `node --test tests/integration/firebase-environment.test.mjs`. **PASS** — 3 passed, 0 failed. Using simulated origins in Node, verified missing/unsupported mode and origin rejection, shared demo app and local Auth, Firestore, Storage and Functions settings. Compared HTTP responses from local Hosting on port 5005 with the built configuration and five SDK files. All six matched. No accounts or records were used. Browser journeys and live service operations remain untested by this check.
