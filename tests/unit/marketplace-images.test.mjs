@@ -23,6 +23,27 @@ test("Accept a 5 MiB PNG, reject oversized, damaged and truncated input", () => 
   }
 });
 
+test("PNG requires one header and consecutive image-data chunks", () => {
+  function chunk(kind, data) {
+    const result = Buffer.alloc(data.length + 12);
+    result.writeUInt32BE(data.length);
+    result.write(kind, 4);
+    data.copy(result, 8);
+    result.writeUInt32BE(crc32(result.subarray(4, -4)), result.length - 4);
+    return result;
+  }
+  const header = pixel.subarray(0, 33);
+  const data = pixel.subarray(41, -16);
+  const first = chunk("IDAT", data.subarray(0, 5));
+  const last = chunk("IDAT", data.subarray(5));
+  const note = chunk("tEXt", Buffer.from("Source\0Synthetic"));
+  const image = (...parts) => Buffer.concat([header, ...parts, pixel.subarray(-12)]).toString("base64");
+  assert.equal(decode(image(note, first, last)).contentType, "image/png");
+  for (const invalid of [image(header.subarray(8), first, last), image(first, note, last)]) {
+    assert.throws(() => decode(invalid), { code: "invalid-argument" });
+  }
+});
+
 test("Audit expiry clamps leap day to the end of February", () => {
   const date = Timestamp.fromDate(new Date("2024-02-29T12:00:00Z"));
   assert.equal(expiry(date).toDate().toISOString(),"2025-02-28T12:00:00.000Z");

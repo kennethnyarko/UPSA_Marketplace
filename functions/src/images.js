@@ -6,12 +6,21 @@ function pngStructure(bytes) {
   if (bytes.length < 45 || bytes.subarray(0,16).toString("hex") !== "89504e470d0a1a0a0000000d49484452" ||
       !bytes.readUInt32BE(16) || !bytes.readUInt32BE(20)) return false;
   let pixels = false;
+  let dataStarted = false;
+  let dataEnded = false;
   for (let offset = 8; offset + 12 <= bytes.length;) {
     const size = bytes.readUInt32BE(offset);
     const end = offset + 8 + size;
     if (end + 4 > bytes.length || crc32(bytes.subarray(offset + 4,end)) !== bytes.readUInt32BE(end)) return false;
     const kind = bytes.toString("latin1", offset + 4, offset + 8);
-    if (kind === "IDAT" && size) pixels = true;
+    if (kind === "IHDR" && offset !== 8) return false;
+    if (kind === "IDAT") {
+      if (dataEnded) return false;
+      dataStarted = true;
+      if (size) pixels = true;
+    } else if (dataStarted) {
+      dataEnded = true;
+    }
     if (kind === "IEND") return pixels && !size && end + 4 === bytes.length;
     offset = end + 4;
   }

@@ -1,5 +1,11 @@
 # Test register
 
+## PNG structure — IMG-01
+
+2026-12-28, integration/backend at ea92630 plus local image checks. A synthetic duplicate header initially failed to trigger rejection. The regression test now rejects duplicate headers and interrupted image data while accepting consecutive data chunks. This checks structure only, without decoding pixels.
+
+**PASS** — `node --test tests/unit/*.test.mjs` passed 28 tests. `node scripts/check-backend-snapshot.mjs` passed 123 tests including those unit tests on demo-upsa-marketplace, with zero failed, skipped or cancelled. The Java sun.misc.Unsafe warning recurred. Temporary emulators stopped.
+
 ## Combined backend — INT-01
 
 2026-12-28 (Chicago), integration/backend at 1fe3259 plus working-tree runner and loopback port changes. Node 22.23.3, Java 25.0.4.1. Ran `node scripts/check-backend-snapshot.mjs` from the repository root with synthetic data on demo-upsa-marketplace. The temporary build used current sources without commit overlays. Auth, Functions, Firestore (18080), Hosting and Storage started and stopped.
