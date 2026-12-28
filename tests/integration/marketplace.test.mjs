@@ -73,6 +73,8 @@ test("Concurrent ID uploads, reviewer privacy, retryable image cleanup and audit
   try {
     images.remove = async () => { throw Error("simulated deletion outage"); };
     assert.equal((await reviewer.call("decideVerification", decision)).cleanupPending, true);
+    await assert.rejects(verification.maintain(ctx), /Verification maintenance incomplete/);
+    assert.equal((await user.call("verificationStatus")).state, "cleanup_pending");
     await assert.rejects(pending(user), blocked);
     await assert.rejects(reviewer.call("reviewImage", input), blocked);
   } finally { images.remove = remove; }
@@ -84,6 +86,24 @@ test("Concurrent ID uploads, reviewer privacy, retryable image cleanup and audit
   const audit = db.doc("verificationAudit/" + input.submissionId);
   await audit.update({ expiresAt: Timestamp.fromMillis(0) });
   await verification.maintain(ctx);
+  assert.equal((await audit.get()).exists, false);
+});
+
+test("A bad image path cannot stop other cleanups or audit expiry", async t => {
+  const broken = db.collection("verification").doc("a-" + randomUUID());
+  const valid = db.collection("verification").doc("z-" + randomUUID());
+  const audit = db.collection("verificationAudit").doc();
+  t.after(() => Promise.all([broken.delete(), valid.delete(), audit.delete()]));
+  const submissionId = randomUUID();
+  const data = { state: "cleanup_pending", cleanupStatus: "pending", submissionId,
+    decision: "approved", cleanupPendingSince: Timestamp.now() };
+  await broken.set({ ...data, submissionId: randomUUID(), imagePath: "invalid" });
+  // A missing image is safe to retry after a previous deletion.
+  await valid.set({ ...data, imagePath: `verification/${valid.id}/${submissionId}/student-id` });
+  await audit.set({ expiresAt: Timestamp.fromMillis(0) });
+  await assert.rejects(verification.maintain(ctx), /Verification maintenance incomplete: 1 failed/);
+  assert.equal((await broken.get()).get("state"), "cleanup_pending");
+  assert.equal((await valid.get()).get("state"), "approved");
   assert.equal((await audit.get()).exists, false);
 });
 

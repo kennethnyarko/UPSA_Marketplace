@@ -48,3 +48,16 @@ test("Audit expiry clamps leap day to the end of February", () => {
   const date = Timestamp.fromDate(new Date("2024-02-29T12:00:00Z"));
   assert.equal(expiry(date).toDate().toISOString(),"2025-02-28T12:00:00.000Z");
 });
+
+test("JPEG requires matching frame and scan components and a single final end marker", () => {
+  // Synthetic 1x1 grayscale pixel encoded by Java ImageIO.
+  const jpeg = Buffer.from("/9j/4AAQSkZJRgABAgAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/9oACAEBAAA/APn+v//Z", "base64");
+  assert.equal(decode(jpeg.toString("base64")).contentType, "image/jpeg");
+  const badFrame = Buffer.from(jpeg);
+  badFrame[jpeg.indexOf(Buffer.from("ffc0", "hex")) + 9] = 0;
+  const badScan = Buffer.from(jpeg);
+  badScan[jpeg.indexOf(Buffer.from("ffda", "hex")) + 5] = 9;
+  for (const bytes of [badFrame, badScan, Buffer.concat([jpeg, jpeg])]) {
+    assert.throws(() => decode(bytes.toString("base64")), { code: "invalid-argument" });
+  }
+});

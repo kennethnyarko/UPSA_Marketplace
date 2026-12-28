@@ -89,3 +89,21 @@ Evidence — tests/unit, tests/integration, tests/security, tests/e2e and docs/T
 **How did you use AI?** AI assisted with environment setup, implementation, tests, documentation and conflict resolution. I ran the Git steps. I can explain the decisions and show which checks were performed. Adapt this answer to your actual contribution.
 
 **What remains before an online demonstration?** Complete the combined emulator checks and browser walkthrough. Review local-only safeguards, permissions, indexes and file handling before configuring a separate approved online environment. Local results cannot establish online readiness.
+
+## 10. Final review questions
+
+**What did the JPEG test catch?** A file could contain inconsistent frame or scan information. We added checks that the scan references declared image components and that the image ends correctly. We tested a generated grayscale pixel and malformed variants.
+
+**Can a small file still be unsafe?** Yes. Compressed size does not establish decoded memory use or safe content. The current checks inspect structure without decoding pixels.
+
+**When does ID approval become effective?** After the decision and confirmed image cleanup. A failed deletion leaves the submission pending and blocks completion.
+
+**What if one cleanup record is faulty?** The routine attempts other records and audit expiry. It reports an incomplete run so an operator can investigate and retry.
+
+**Does an administrator receive a message?** The backend generates a structured failure event. A notification channel and proof of delivery still require staging setup.
+
+**What is the difference between the event count and a student count?** One failure might mean an entire queue could not be read. The count represents operations that failed.
+
+**What must you test with the frontend developer?** We need to submit forms in a real browser, check permission errors and navigation, and verify that the screen waits for the backend response before displaying success.
+
+**Why is the online demo pending?** The current code deliberately uses local services. An approved staging target, browser testing, operational checks and rollback planning are still needed.

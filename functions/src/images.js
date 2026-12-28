@@ -29,18 +29,45 @@ function pngStructure(bytes) {
 function jpegStructure(bytes) {
   if (bytes.length < 30 || bytes.readUInt16BE(0) !== 0xffd8 ||
       bytes.readUInt16BE(bytes.length - 2) !== 0xffd9) return false;
-  let frame = false;
-  for (let offset = 2; offset + 4 < bytes.length;) {
+  const components = new Set();
+  let scanned = false;
+  for (let offset = 2; offset < bytes.length;) {
     if (bytes[offset++] !== 0xff) return false;
     while (bytes[offset] === 0xff) offset++;
-    if (offset + 3 > bytes.length) return false;
     const marker = bytes[offset++];
+    if (marker === 0xd9) return scanned && offset === bytes.length;
+    if (marker === 0xd8 || offset + 2 > bytes.length) return false;
     const size = bytes.readUInt16BE(offset);
     if (size < 2 || offset + size > bytes.length - 2) return false;
     if ([0xc0,0xc1,0xc2].includes(marker)) {
-      frame = size >= 11 && bytes.readUInt16BE(offset + 3) > 0 && bytes.readUInt16BE(offset + 5) > 0;
+      const count = bytes[offset + 7];
+      if (components.size || !count || size !== 8 + 3 * count ||
+          !bytes.readUInt16BE(offset + 3) || !bytes.readUInt16BE(offset + 5)) return false;
+      for (let i = 0; i < count; i++) components.add(bytes[offset + 8 + 3 * i]);
+      if (components.size !== count) return false;
     }
-    if (marker === 0xda) return frame && size >= 8 && offset + size < bytes.length - 2;
+    if (marker === 0xda) {
+      const count = bytes[offset + 2];
+      if (!count || count > 4 || size !== 6 + 2 * count) return false;
+      const used = new Set();
+      for (let i = 0; i < count; i++) {
+        const component = bytes[offset + 3 + 2 * i];
+        if (!components.has(component) || used.has(component)) return false;
+        used.add(component);
+      }
+      offset += size;
+      const start = offset;
+      // Skip escaped bytes and restart markers, preserving later progressive scans.
+      while (offset < bytes.length) {
+        if (bytes[offset] !== 0xff) { offset++; continue; }
+        const next = bytes[offset + 1];
+        if (next !== 0 && !(next >= 0xd0 && next <= 0xd7)) break;
+        offset += 2;
+      }
+      if (offset === start) return false;
+      scanned = true;
+      continue;
+    }
     offset += size;
   }
   return false;

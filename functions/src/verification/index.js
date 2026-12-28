@@ -71,7 +71,7 @@ async function cleanup({ db, bucket }, studentUid, submissionId) {
     await images.remove(bucket.file(path));
   } catch {
     console.error("ID cleanup pending", { submissionId });
-    return;
+    return false;
   }
   await db.runTransaction(async tx => {
     const data = (await tx.get(ref)).data();
@@ -130,10 +130,36 @@ async function audits({ db, uid }, { cursor }) {
     .map(d => pick(d.data(), ["decision","decisionAt","expiresAt"])), next };
 }
 
-async function maintain(ctx) {
-  const pending = await ctx.db.collection("verification").where("state","==","cleanup_pending").get();
-  for (const doc of pending.docs) await cleanup(ctx, doc.id, doc.get("submissionId"));
-  const expired = await ctx.db.collection("verificationAudit").where("expiresAt","<=",Timestamp.now()).get();
-  for (const doc of expired.docs) await doc.ref.delete({ lastUpdateTime: doc.updateTime });
+async function maintain(ctx, logger = require("firebase-functions/logger")) {
+  // Finish independent work before reporting a failed scheduled run.
+  let failures = 0;
+  async function processQueue(name, query, handle) {
+    let snapshot;
+    try {
+      snapshot = await query.get();
+    } catch {
+      console.error("Verification queue unavailable", { queue: name });
+      failures++;
+      return;
+    }
+    for (const doc of snapshot.docs) {
+      try {
+        if (await handle(doc) === false) failures++;
+      } catch {
+        console.error("Verification maintenance item failed", { queue: name });
+        failures++;
+      }
+    }
+  }
+  await processQueue("images", ctx.db.collection("verification").where("state","==","cleanup_pending"),
+    doc => cleanup(ctx, doc.id, doc.get("submissionId")));
+  await processQueue("audits", ctx.db.collection("verificationAudit").where("expiresAt","<=",Timestamp.now()),
+    doc => doc.ref.delete({ lastUpdateTime: doc.updateTime }));
+  if (failures) {
+    logger.error("Verification maintenance incomplete", {
+      event: "verification_maintenance_failed", failures,
+    });
+    throw new Error(`Verification maintenance incomplete: ${failures} failed operations`);
+  }
 }
 module.exports = { status, submit, queue, reviewImage, decide, audits, maintain, expiry };

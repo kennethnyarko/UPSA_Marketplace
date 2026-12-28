@@ -1,5 +1,17 @@
 # Test register
 
+## JPEG structure and maintenance reporting — IMG-02 / OPS-01
+
+2026-12-28, integration/backend at 5c95c5d plus local changes. A malformed synthetic JPEG was initially accepted. The updated checks accepted a generated grayscale JPEG and rejected invalid frame and scan components and concatenated images. A simulated queue failure emitted the expected event and allowed audit processing to continue. A healthy retry produced no additional error event.
+
+**PASS** — `node --test tests/unit/*.test.mjs` passed 30 tests. `node scripts/check-backend-snapshot.mjs` passed 126 including those 30 on demo-upsa-marketplace. Zero failed, skipped or cancelled. Two expected verification_maintenance_failed events appeared during simulated failures. The Java deprecation warning recurred. Temporary emulators stopped. Live alerts, browser flows and full image decoding remain unverified.
+
+## Verification cleanup failures — CLEAN-01
+
+2026-12-28, integration/backend at 5c95c5d plus local maintenance changes. Ran `node scripts/check-backend-snapshot.mjs` on demo-upsa-marketplace. All 124 tests passed, none skipped or cancelled. The Java deprecation warning recurred. Temporary emulators stopped.
+
+Repeated simulated deletion failure kept approval pending and reported an incomplete run. Retrying after recovery completed deletion. A malformed synthetic path left its record pending while another record completed and an expired audit was deleted. Tests called maintenance directly. Scheduler timing and administrator alert delivery remain unverified.
+
 ## PNG structure — IMG-01
 
 2026-12-28, integration/backend at ea92630 plus local image checks. A synthetic duplicate header initially failed to trigger rejection. The regression test now rejects duplicate headers and interrupted image data while accepting consecutive data chunks. This checks structure only, without decoding pixels.

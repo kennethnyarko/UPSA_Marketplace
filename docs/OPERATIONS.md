@@ -27,3 +27,12 @@ For a suspected privacy/security incident: stop the affected activity, notify th
 ## Deployment ownership
 
 The owner designates environment owners and deploy operators. Staging remains synthetic. Production real-data use is blocked until required approval is obtained. Record deployment commit, target project, operator, reviewer, and outcome when deployments begin.
+
+## Verification maintenance response
+
+The scheduled handler is configured for every 15 minutes. The local tests invoke its maintenance routine directly. On a handled failure, the routine continues independent work, emits a structured error with event `verification_maintenance_failed` and a count of failed operations, then fails the run. A failed queue read counts once regardless of queue size. The count cannot identify how many students were affected.
+
+1. In approved synthetic staging, have the project owner route this event to the named primary and backup operators. Monitor missed runs separately because a job that never starts cannot emit this event.
+2. Use an isolated synthetic failure to verify receipt and acknowledgement. Keep only the environment, time, event, count and outcome in shared evidence. No notification channel has been connected locally.
+3. Check the affected queue privately. Confirm the image path and decision match the pending submission. Investigate service availability or a mismatched record before retrying. Never mark approval complete manually.
+4. After recovery, verify that the next run succeeds, the image is absent, the pending state clears and expired audit records are removed. Escalate repeated failures to the designated IT owner.
