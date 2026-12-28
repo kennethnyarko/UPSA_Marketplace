@@ -1,5 +1,15 @@
 # Test register
 
+## Local administrator authorization — ADMIN-01
+
+2026-12-27, Node 22.23.3. Ran from the repository root with port 9099 free.
+
+```sh
+node_modules/.bin/firebase emulators:exec --only auth --project demo-upsa-marketplace "node --test tests/integration/admin-authorization.test.mjs"
+```
+
+**PASS** — 3 tests, 0 failed or skipped. The synthetic account was deleted and the temporary Auth emulator stopped. Checked missing callers, forged fields, non-boolean claims, invalid operator inputs, local environment guards, non-admin denial, grants after token refresh, revocation with a stale token, preservation of unrelated claims, disabled and deleted users. The test passes emulator-verified tokens to the shared guard. No administrative feature endpoint, live administrator roster or production access was tested.
+
 ## Foundation checks performed
 
 These are limited setup checks, not marketplace feature or security tests.
