@@ -8,7 +8,7 @@ Start with sign-in and sign-out. Use one browser tab for the entire local sessio
 |---|---|---|
 | Local Firebase clients | [PR #2](https://github.com/kennethnyarko/UPSA_Marketplace/pull/2), `a9ecafa` | Included in the authentication branch |
 | Authentication | [PR #3](https://github.com/kennethnyarko/UPSA_Marketplace/pull/3), `ce38047` | Browser functions in `src/services/auth/index.js` |
-| Student profile | [PR #4](https://github.com/kennethnyarko/UPSA_Marketplace/pull/4), `e8cd00b` | Separate trusted Function. Browser integration pending |
+| Student profile | [PR #4](https://github.com/kennethnyarko/UPSA_Marketplace/pull/4), `e8cd00b` | Service available on integration/backend. Page testing pending |
 
 Check that your checkout includes the authentication implementation before importing it. The profile branch alone has a placeholder authentication file. The code below illustrates service calls for a future page. No page has been wired up by this guide.
 
@@ -79,11 +79,22 @@ All asynchronous calls take one object. Include `environment: "local"` in every 
 | `invalid-reset-link` | Request a new password reset link. |
 | `reset-failed` | Could not reset the password. Please retry. |
 
-## Profile integration still pending
+## Connect the student profile after sign-in
 
-The backend service owner will connect the callable `ensureStudentProfile` after a verified session refresh. The callable takes only `{}`. Firebase supplies the identity. Never send a UID, index number, role or approval flag. A result of `{ created: true }` means the profile was created. A result of `{ created: false }` means an existing matching profile was preserved. On failure, keep the profile unavailable and offer sign-in or retry as appropriate. Do not write directly to Firestore.
+On `integration/backend`, call the adapter from the same browser document after sign-in.
 
-The current Rules deny direct database and file access. The interface cannot enforce authorization. Listing reads, ID approval, listing creation, messaging and reporting require their own backend permissions and tests.
+```js
+import { ensureMyStudentProfile } from "/services/functions/marketplace.js";
+
+const result = await ensureMyStudentProfile({ environment: "local" });
+```
+
+The adapter refreshes email verification and calls `ensureStudentProfile` with an empty object. Firebase supplies the identity. Never send a UID, index number, role or approval flag.
+
+- If `result.ok` is true, `result.data.created` is true for a new profile and false for an existing matching one. Neither outcome grants ID approval.
+- For `verification-required`, ask the student to check their sign-in and email verification. For `unauthenticated`, offer sign-in. For `permission-denied`, keep access restricted. For other errors, keep the profile unavailable and offer a retry without showing raw error details.
+
+Verified UPSA email holders can fetch a single minimal profile by UID, including a peer's index number and timestamps. Direct profile listing and writes, other direct database access and direct Storage access are denied. Use the [marketplace service guide](MARKETPLACE_BACKEND.md) for ID review, listings, messages and reports.
 
 ## Joint checks before calling a screen complete
 
@@ -91,4 +102,5 @@ The current Rules deny direct database and file access. The interface cannot enf
 2. Use the local Auth emulator's verification link in a separate tab. Return to the original tab, refresh status and confirm email eligibility only.
 3. Sign out, retry with a wrong password, then sign in correctly. Confirm that private content disappears after logout.
 4. Use the local reset link once. Confirm the old password fails and the new password works. Never put the emulator inbox API in browser code.
-5. Record actual results in `docs/TEST_REGISTER.md`. These page checks are pending. The existing automated service tests do not establish browser integration.
+5. With a verified synthetic account, call the profile adapter twice. Confirm that a new profile is created only once. Check that an unverified account stays restricted.
+6. Record actual results in `docs/TEST_REGISTER.md`. These page checks are pending. The existing automated service tests do not establish browser integration.
