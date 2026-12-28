@@ -1,1 +1,3 @@
-// Trusted Functions entry point placeholder. No functions are implemented.
+const { marketplace, maintainVerification } = require("./marketplace");
+exports.marketplace = marketplace;
+exports.maintainVerification = maintainVerification;
