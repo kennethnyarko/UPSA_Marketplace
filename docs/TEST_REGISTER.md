@@ -30,6 +30,12 @@ On 2026-12-23 (Chicago time), ran `node --test tests/security/firestore-baseline
 
 For each private verification and listing image path, a visitor, the signed-in owner and a different signed-in user attempted upload, download, overwrite and deletion. All 24 requests returned `storage/unauthorized`. The test used a temporary one-pixel PNG and bypassed Rules only for setup and cleanup. This verifies the deny-all starting policy. Approved access and image validation remain untested.
 
+## Minimal profile permissions — FS-03
+
+2026-12-27 (Chicago time), Node 22.23.3. Ran `node --test tests/security/firestore-baseline.test.mjs` on the existing demo-upsa-marketplace Firestore emulator at 127.0.0.1:8080. **PASS** — 31 passed, 0 failed or skipped. This supersedes the deny-all profile read expectations in FS-02.
+
+Verified UPSA owners and peers could fetch a single synthetic minimal profile. Missing verification, wrong domains, private fields, malformed profiles, collection queries, unrelated paths and direct client writes were denied. The owner check also requires a verified UPSA email. Tests used simulated Auth claims. Storage and trusted Functions were outside this run.
+
 ## Record future tests
 
 For each future test, record:

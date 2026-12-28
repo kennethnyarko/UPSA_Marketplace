@@ -2,7 +2,28 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Foundation baseline: deny every client read/write until feature Rules exist.
+    function verifiedStudentEmail() {
+      return request.auth != null
+        && request.auth.token.get('email_verified', false) == true
+        && request.auth.token.get('email', '') is string
+        && request.auth.token.get('email', '').lower()
+          .matches('^[^@\\s]+@upsamail[.]edu[.]gh$');
+    }
+
+    // A read returns the whole document. Refuse records containing private fields.
+    function minimalProfile(data) {
+      let fields = ['indexNumber', 'createdAt', 'updatedAt'];
+      return data.keys().hasAll(fields) && data.keys().hasOnly(fields)
+        && data.indexNumber is string && data.indexNumber.matches('^[^@\\s]+$')
+        && data.createdAt is timestamp && data.updatedAt is timestamp;
+    }
+
+    match /users/{uid} {
+      allow get: if verifiedStudentEmail() && minimalProfile(resource.data);
+      allow list, create, update, delete: if false;
+    }
+
+    // Other records, including verification data, remain closed.
     match /{document=**} {
       allow read, write: if false;
     }
