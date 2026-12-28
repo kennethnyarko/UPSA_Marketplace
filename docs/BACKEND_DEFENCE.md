@@ -28,11 +28,11 @@ Evidence — src/services/auth/index.js and src/config/index.js
 
 **What happens on a second profile request?** An existing matching profile is preserved. Repeating a successful request should not create duplicate records.
 
-**Who can read a profile under the proposed rules?** A verified UPSA email holder who knows the UID can fetch a minimal profile, including another student's. The document must contain only the index number and two timestamps. Listing profiles and direct client writes are denied. Confirm that peer visibility is intended before release.
+**Who can read a profile under the merged rules?** A verified UPSA email holder who knows the UID can fetch a minimal profile, including another student's. The document must contain only the index number and two timestamps. Listing profiles and direct client writes are denied. Confirm that peer visibility is intended before release.
 
 **Why reject a document with an extra private field?** A permitted Firestore document read returns the entire record. The rule rejects the read to avoid exposing the extra field.
 
-Evidence — functions/src/auth/student-profile.js and firebase/firestore.rules on security/student-profile-rules
+Evidence — functions/src/auth/student-profile.js and firebase/firestore.rules
 
 ## 4. Administrator access
 
@@ -80,7 +80,7 @@ Evidence — functions/src/reports/index.js and functions/src/account/index.js
 
 **What did the unit tests cover?** Email input handling and image checks. Those tests alone cannot establish that the complete browser flow works.
 
-**What is the difference between the snapshot and final integration?** The snapshot copies selected older commits into a temporary test project. Final integration must exercise the actual combined code without replacing it with pinned copies.
+**Why repeat the tests after merging?** The earlier rehearsal used files from separate commits. The updated runner tests the current code together, including the merge resolutions. It uses a temporary folder and a separate local Firestore port.
 
 Evidence — tests/unit, tests/integration, tests/security, tests/e2e and docs/TEST_REGISTER.md
 

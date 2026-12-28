@@ -9,7 +9,7 @@ function localApp() {
   if (process.env.FUNCTIONS_EMULATOR !== "true" ||
       process.env.GCLOUD_PROJECT !== projectId ||
       process.env.FIREBASE_AUTH_EMULATOR_HOST !== "127.0.0.1:9099" ||
-      process.env.FIRESTORE_EMULATOR_HOST !== "127.0.0.1:8080") {
+      !["127.0.0.1:8080", "127.0.0.1:18080"].includes(process.env.FIRESTORE_EMULATOR_HOST)) {
     throw new HttpsError("failed-precondition", "Local emulators required.");
   }
   return getApps().find(app => app.name === "profiles") ??

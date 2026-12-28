@@ -14,7 +14,7 @@ before(async () => {
   );
   environment = await initializeTestEnvironment({
     projectId: "demo-upsa-marketplace",
-    firestore: { host: "127.0.0.1", port: 8080, rules },
+    firestore: { host: "127.0.0.1", port: process.env.FIRESTORE_EMULATOR_HOST === "127.0.0.1:18080" ? 18080 : 8080, rules },
   });
 });
 

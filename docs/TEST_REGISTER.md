@@ -1,5 +1,11 @@
 # Test register
 
+## Combined backend — INT-01
+
+2026-12-28 (Chicago), integration/backend at 1fe3259 plus working-tree runner and loopback port changes. Node 22.23.3, Java 25.0.4.1. Ran `node scripts/check-backend-snapshot.mjs` from the repository root with synthetic data on demo-upsa-marketplace. The temporary build used current sources without commit overlays. Auth, Functions, Firestore (18080), Hosting and Storage started and stopped.
+
+**PASS** — 122 passed, 0 failed, 0 skipped, 0 cancelled across unit, integration, security and SDK onboarding tests. The rules runtime emitted a Java sun.misc.Unsafe deprecation warning. Browser page flows and online operation remain unverified.
+
 ## Local marketplace rehearsal — MARKET-01
 
 2026-12-27 (Chicago time), Node 22.23.3 and Java 25. Ran `node scripts/check-backend-snapshot.mjs`. **PASS** — 122 tests including nested cases, 0 failures or skips. The temporary demo suite shut down after the run. A Java deprecation warning appeared during Storage startup.
@@ -72,7 +78,7 @@ These are limited setup checks, not marketplace feature or security tests.
 | Static copy build | TESTED/PASSED | `npm run build` completed and wrote ignored `dist/` output. |
 | Hosting Emulator preview | TESTED/PASSED | `npm run serve` started Hosting Emulator using `demo-upsa-marketplace`; HTTP GET `http://127.0.0.1:5005/` returned `200 OK` and the expected placeholder comment. Emulator was stopped with Ctrl+C. This tests only static preview. |
 | Local emulator availability | OBSERVED | 2026-12-23 recheck on the development Mac confirmed Java 25 and listeners for Auth, Firestore, Storage, Functions and Hosting. This supersedes the earlier missing-Java blocker. Service availability alone does not verify feature behavior. |
-| Marketplace feature tests | ADDED AFTER SETUP | See MARKET-01 for the isolated rehearsal. Testing the combined branch is pending. |
+| Marketplace feature tests | ADDED AFTER SETUP | See MARKET-01 for the isolated rehearsal. See INT-01 for the combined branch. |
 
 ## Trusted student profile — PROFILE-01
 

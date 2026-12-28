@@ -2,16 +2,14 @@
 
 ## Integration boundary
 
-The review branches have not been merged here. This checkout contains the marketplace callable, local admin guard and browser adapter. The combined rehearsal uses the following exact versions of earlier work.
+The integration/backend branch combines authentication, profile creation, security rules and marketplace services. The following commits identify the original contributions. The test runner reads the current working tree.
 
 | Dependency | Commit | Required during integration |
 |---|---|---|
 | Browser Auth, SDK and build | `ce38047` | Keep the service exports, SDK vendor copy and explicit local configuration. |
 | Profile creation | `e8cd00b` | Keep the `ensureStudentProfile` export in `functions/src/index.js` alongside `marketplace` and `maintainVerification`. |
 | Profile read rules and security tests | `74b1191` | Keep the verified single-profile reads. All other records and Storage objects remain closed to direct clients. |
-| Previous frontend guide | `a37b1b9` | Follow its Auth contract. The profile adapter described here supersedes its pending integration note once combined. |
-
-During review preserve each branch's entries in the test register. Do not discard one side of an overlapping documentation change. After reviewed integration, rerun the suite on the resulting tree without the pinned copies. The snapshot is a rehearsal only.
+| Previous frontend guide | `a37b1b9` | Follow its Auth contract. The profile adapter described here supersedes its pending integration note on this branch. |
 
 ## Browser calls
 
@@ -64,13 +62,13 @@ Use [the data model](DATA_MODEL.md) for exact types, category and reason values.
 
 ## Running the combined check
 
-Use Node 22, Java and the existing local project dependencies. The test harness needs the three pinned commits and free loopback ports 9099, 18080, 19150, 9199, 5001, 5005 and Firebase helper ports. It does not stop services owned by other processes.
+Use Node 22, Java and the existing local project dependencies. The test harness needs free loopback ports 9099, 18080, 19150, 9199, 5001, 5005 and Firebase helper ports. It does not stop services owned by other processes.
 
 ```sh
 node scripts/check-backend-snapshot.mjs
 ```
 
-The script copies selected sources into a temporary directory, uses installed dependencies, adjusts the isolated Firestore port, builds the browser modules and runs tests sequentially. It does not switch branches or update Git. The local suites use synthetic information. Never reuse this test-only environment for real accounts.
+The script copies selected sources into a temporary directory, uses installed dependencies, uses Firestore port 18080 for Node tests (ordinary browser sessions use 8080), builds the browser modules and runs tests sequentially. It does not switch branches or update Git. The local suites use synthetic information. Never reuse this test-only environment for real accounts.
 
 ## Operating limits before staging
 

@@ -32,7 +32,9 @@ async function connectLocalClients() {
     authSdk.connectAuthEmulator(auth, "http://" + host + ":9099");
 
     const firestore = firestoreSdk.getFirestore(app);
-    firestoreSdk.connectFirestoreEmulator(firestore, host, 8080);
+    // The isolated Node integration suite uses a separate loopback port.
+    const isolated = globalThis.process?.env?.FIRESTORE_EMULATOR_HOST === "127.0.0.1:18080";
+    firestoreSdk.connectFirestoreEmulator(firestore, host, isolated ? 18080 : 8080);
 
     const storage = storageSdk.getStorage(app);
     storageSdk.connectStorageEmulator(storage, host, 9199);
