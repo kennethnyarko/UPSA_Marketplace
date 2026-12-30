@@ -1,4 +1,4 @@
-import { cp, lstat, mkdir, rm } from "node:fs/promises";
+import { cp, lstat, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -48,4 +48,20 @@ await cp(
   join(outputDirectory, "index.html"),
 );
 
-console.log("Static project files copied to dist/. No application functionality is added by this build step.");
+
+// Serve only the five browser modules already installed in the locked Firebase SDK.
+// Their shared app import must resolve locally, even without internet access.
+const vendor = join(outputDirectory, "vendor");
+await mkdir(vendor, { recursive: true });
+for (const service of ["app", "auth", "firestore", "storage", "functions"]) {
+  const filename = `firebase-${service}.js`;
+  const source = await readFile(join(projectRoot, "node_modules", "firebase", filename), "utf8");
+  const local = source.replaceAll(
+    "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js",
+    "./firebase-app.js"
+  );
+  if (service !== "app" && local === source) {
+    throw new Error(`Check shared Firebase SDK import in ${filename}`);
+  }
+  await writeFile(join(vendor, filename), local);
+}
