@@ -1,1 +1,98 @@
-<!-- Page location placeholder. Implementation pending. -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Sign in to the UPSA Marketplace preview.">
+    <title>Sign in | UPSA Marketplace</title>
+    <link rel="stylesheet" href="../../styles/tokens.css">
+    <link rel="stylesheet" href="../../styles/base.css">
+    <link rel="stylesheet" href="../../styles/layout.css">
+    <link rel="stylesheet" href="../../styles/components.css">
+    <link rel="stylesheet" href="../../styles/forms.css">
+    <link rel="stylesheet" href="../../styles/responsive.css">
+    <link rel="stylesheet" href="../../styles/accessibility.css">
+    <script src="sign-in.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <a class="brand" href="../public/landing.html" aria-label="UPSA Marketplace home">
+        <span class="brand__mark" aria-hidden="true">UPSA</span>
+        <span class="brand__name">Marketplace</span>
+      </a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="../public/landing.html">Home</a>
+        <a class="button button--small" href="sign-up.html">Create account</a>
+      </nav>
+    </header>
+
+    <main class="page-shell auth-shell" id="main-content">
+      <section class="auth-card" aria-labelledby="sign-in-heading">
+        <p class="auth-card__eyebrow">Welcome back</p>
+        <h1 id="sign-in-heading">Sign in</h1>
+        <p class="auth-card__intro">
+          Use the UPSA email address you registered with.
+        </p>
+
+        <form class="auth-form" id="sign-in-form" novalidate>
+          <div class="form-field">
+            <label for="student-email">UPSA email</label>
+            <input
+              id="student-email"
+              name="email"
+              type="email"
+              inputmode="email"
+              autocomplete="username"
+              autocapitalize="none"
+              spellcheck="false"
+              aria-describedby="student-email-hint"
+              required
+            >
+            <p class="form-hint" id="student-email-hint">
+              Enter your address ending in @upsamail.edu.gh.
+            </p>
+          </div>
+
+          <div class="form-field">
+            <label for="student-password">Password</label>
+            <input
+              id="student-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+            >
+          </div>
+
+          <button class="button auth-submit" id="sign-in-button" type="submit" disabled>
+            Sign in
+          </button>
+
+          <p class="form-status" id="sign-in-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="auth-card__links">
+          <a href="password-reset.html">Forgot your password?</a>
+          <a href="sign-up.html">Create an account</a>
+        </p>
+
+        <p class="mock-notice">
+          Preview only. This form checks your entries in the browser; it does not
+          sign in or send account information.
+        </p>
+        <noscript>
+          <p class="mock-notice">
+            JavaScript is off, so the preview form is unavailable. No account
+            information has been sent.
+          </p>
+        </noscript>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>UPSA Marketplace</p>
+    </footer>
+  </body>
+</html>

@@ -42,3 +42,14 @@
     width: 100%;
   }
 }
+@media (max-width: 30rem) {
+  .auth-shell {
+    width: min(100% - 1.25rem, 38rem);
+  }
+
+  .auth-card__links {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+}
