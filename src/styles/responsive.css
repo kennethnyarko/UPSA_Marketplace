@@ -1,1 +1,44 @@
-/* Responsive styles will be defined here. */
+@media (max-width: 48rem) {
+  .site-header,
+  .page-shell,
+  .site-footer {
+    width: min(100% - 2rem, 42rem);
+  }
+
+  .site-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding-block: 1rem;
+  }
+
+  .primary-nav {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 0.65rem 1rem;
+  }
+
+  .primary-nav a {
+    font-size: 0.93rem;
+  }
+
+  .access-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .access-card {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 30rem) {
+  .hero__actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .hero__actions .button {
+    width: 100%;
+  }
+}

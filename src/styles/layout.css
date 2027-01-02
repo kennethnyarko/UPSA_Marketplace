@@ -1,1 +1,170 @@
-/* Layout styles will be defined here. */
+.site-header,
+.page-shell,
+.site-footer {
+  width: min(72rem, calc(100% - 3rem));
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 5.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--color-wine-950);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.brand__mark {
+  display: inline-grid;
+  min-width: 3.1rem;
+  min-height: 2.5rem;
+  place-items: center;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.55rem;
+  background: var(--color-wine-900);
+  color: var(--color-white);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+}
+
+.brand__name {
+  font-size: 1.05rem;
+}
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.35rem;
+}
+
+.primary-nav a {
+  font-weight: 650;
+}
+
+.primary-nav .button {
+  color: var(--color-primary-contrast);
+  text-decoration: none;
+}
+
+.page-shell {
+  padding-block: clamp(2rem, 5vw, 4.5rem);
+}
+
+.hero {
+  padding: clamp(1.5rem, 5vw, 4.5rem);
+  border: 1px solid var(--color-wine-800);
+  border-radius: 1.25rem;
+  background: var(--color-wine-900);
+  color: var(--color-white);
+}
+
+.hero h1 {
+  max-width: 14ch;
+  margin-bottom: 1.25rem;
+  color: var(--color-white);
+  font-size: clamp(2.3rem, 6vw, 4.5rem);
+  letter-spacing: -0.045em;
+}
+
+.hero__eyebrow,
+.section-heading__eyebrow {
+  margin-bottom: 0.8rem;
+  color: var(--color-champagne-300);
+  font-size: 0.82rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hero__intro {
+  max-width: 42rem;
+  color: var(--color-ivory-100);
+  font-size: clamp(1.05rem, 2vw, 1.2rem);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin: 1.8rem 0 0;
+}
+
+.access-section {
+  padding-block: clamp(3rem, 7vw, 5.5rem) 2rem;
+}
+
+.section-heading {
+  max-width: 43rem;
+  margin-bottom: 1.7rem;
+}
+
+.section-heading h2 {
+  margin-bottom: 0.65rem;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  letter-spacing: -0.025em;
+}
+
+.section-heading > p:last-child {
+  color: var(--color-text-muted);
+}
+
+.access-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.access-card {
+  min-height: 12rem;
+  padding: 1.5rem;
+  border: 1px solid var(--color-border);
+  border-top: 0.25rem solid var(--color-rose-500);
+  border-radius: 0.8rem;
+  background: var(--color-surface);
+}
+
+.access-card h3 {
+  margin-bottom: 0.65rem;
+  font-size: 1.15rem;
+}
+
+.access-card p {
+  margin-bottom: 0;
+  color: var(--color-text-muted);
+}
+
+.preview-note {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-rose-300);
+  border-radius: 0.7rem;
+  background: var(--color-highlight);
+}
+
+.preview-note p {
+  margin: 0;
+}
+
+.site-footer {
+  padding-block: 1.5rem 2.5rem;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.site-footer p {
+  margin: 0;
+}

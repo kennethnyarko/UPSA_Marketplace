@@ -1,1 +1,88 @@
-<!-- Page location placeholder. Implementation pending. -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Learn how UPSA Marketplace account access works for students."
+    >
+    <title>UPSA Marketplace | Student marketplace access</title>
+    <link rel="stylesheet" href="../../styles/tokens.css">
+    <link rel="stylesheet" href="../../styles/base.css">
+    <link rel="stylesheet" href="../../styles/layout.css">
+    <link rel="stylesheet" href="../../styles/components.css">
+    <link rel="stylesheet" href="../../styles/responsive.css">
+    <link rel="stylesheet" href="../../styles/accessibility.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <a class="brand" href="landing.html" aria-label="UPSA Marketplace home">
+        <span class="brand__mark" aria-hidden="true">UPSA</span>
+        <span class="brand__name">Marketplace</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="#how-access-works">How access works</a>
+        <a href="../auth/sign-in.html">Sign in</a>
+        <a class="button button--small" href="../auth/sign-up.html">Create account</a>
+      </nav>
+    </header>
+
+    <main class="page-shell" id="main-content">
+      <section class="hero" aria-labelledby="welcome-heading">
+        <p class="hero__eyebrow">For the UPSA student community</p>
+        <h1 id="welcome-heading">A marketplace for UPSA students</h1>
+        <p class="hero__intro">
+          Create an account with your UPSA email and verify it to browse active
+          listings. Browsing is read-only until your student ID is approved.
+        </p>
+        <p class="hero__actions">
+          <a class="button" href="../auth/sign-up.html">Create an account</a>
+          <a class="button button--secondary" href="../auth/sign-in.html">
+            I already have an account
+          </a>
+        </p>
+      </section>
+
+      <section class="access-section" id="how-access-works" aria-labelledby="access-heading">
+        <div class="section-heading">
+          <p class="section-heading__eyebrow">Getting started</p>
+          <h2 id="access-heading">How marketplace access works</h2>
+          <p>Three steps explain what students can do at each stage.</p>
+        </div>
+        <ol class="access-steps">
+          <li class="access-card">
+            <h3>Create your account</h3>
+            <p>Use your UPSA email address to register.</p>
+          </li>
+          <li class="access-card">
+            <h3>Verify your email</h3>
+            <p>Email verification is required before you can browse listings.</p>
+          </li>
+          <li class="access-card">
+            <h3>Browse, then request student approval</h3>
+            <p>
+              Verified students can browse active listings read-only. Student-ID
+              approval is required before creating or managing listings,
+              messaging, or reporting.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <aside class="preview-note" aria-label="Frontend preview notice">
+        <p>
+          <strong>Frontend preview:</strong> these pages do not create accounts
+          or change account status.
+        </p>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <p>UPSA Marketplace</p>
+    </footer>
+  </body>
+</html>

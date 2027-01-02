@@ -1,1 +1,39 @@
-/* Accessibility styles will be defined here. */
+:focus-visible {
+  outline: 3px solid var(--color-wine-800);
+  outline-offset: 4px;
+  border-radius: 0.2rem;
+}
+
+.hero :focus-visible {
+  outline-color: var(--color-champagne-300);
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 10;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.7rem 1rem;
+  transform: translateY(-160%);
+  border-radius: 0.4rem;
+  background: var(--color-surface);
+  color: var(--color-wine-950);
+  font-weight: 750;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
